@@ -1,0 +1,160 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Couleurs marron pour l'interface */
+  --background: oklch(0.98 0.01 70); /* Fond très clair marron */
+  --foreground: oklch(0.35 0.05 45); /* Texte marron moyen */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.35 0.05 45); /* Texte marron moyen */
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.35 0.05 45); /* Texte marron moyen */
+  --primary: oklch(0.45 0.08 40); /* Marron foncé pour boutons/header/footer */
+  --primary-foreground: oklch(0.98 0.01 70); /* Texte clair sur boutons marron */
+  --secondary: oklch(0.95 0.02 60); /* Marron très clair */
+  --secondary-foreground: oklch(0.45 0.08 40); /* Texte marron foncé */
+  --muted: oklch(0.95 0.02 60); /* Marron très clair */
+  --muted-foreground: oklch(0.55 0.06 50); /* Texte marron moyen-clair */
+  --accent: oklch(0.45 0.08 40); /* Marron foncé pour accents */
+  --accent-foreground: oklch(0.98 0.01 70); /* Texte clair sur accents */
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.85 0.03 55); /* Bordure marron clair */
+  --input: oklch(0.95 0.02 60); /* Input marron très clair */
+  --ring: oklch(0.45 0.08 40); /* Ring marron foncé */
+  
+  /* Chart colors ajustés pour harmonie marron */
+  --chart-1: oklch(0.55 0.07 45); /* Marron */
+  --chart-2: oklch(0.65 0.06 50); /* Marron doré */
+  --chart-3: oklch(0.5 0.08 40); /* Marron foncé */
+  --chart-4: oklch(0.7 0.05 55); /* Marron clair */
+  --chart-5: oklch(0.6 0.07 48); /* Marron moyen */
+  
+  --radius: 0.625rem;
+  
+  /* Sidebar en marron */
+  --sidebar: oklch(0.45 0.08 40); /* Marron foncé */
+  --sidebar-foreground: oklch(0.98 0.01 70); /* Texte clair */
+  --sidebar-primary: oklch(0.55 0.07 45); /* Marron moyen */
+  --sidebar-primary-foreground: oklch(0.98 0.01 70); /* Texte clair */
+  --sidebar-accent: oklch(0.5 0.08 40); /* Marron foncé */
+  --sidebar-accent-foreground: oklch(0.98 0.01 70); /* Texte clair */
+  --sidebar-border: oklch(0.4 0.09 35); /* Bordure marron très foncé */
+  --sidebar-ring: oklch(0.55 0.07 45); /* Ring marron moyen */
+}
+
+.dark {
+  /* Version sombre avec palette marron */
+  --background: oklch(0.15 0.02 50); /* Fond très foncé */
+  --foreground: oklch(0.85 0.03 55); /* Texte marron clair */
+  --card: oklch(0.2 0.03 45); /* Carte marron foncé */
+  --card-foreground: oklch(0.85 0.03 55); /* Texte marron clair */
+  --popover: oklch(0.2 0.03 45); /* Popover marron foncé */
+  --popover-foreground: oklch(0.85 0.03 55); /* Texte marron clair */
+  --primary: oklch(0.55 0.07 45); /* Boutons marron moyen */
+  --primary-foreground: oklch(0.98 0.01 70); /* Texte très clair */
+  --secondary: oklch(0.25 0.04 48); /* Secondaire marron foncé */
+  --secondary-foreground: oklch(0.85 0.03 55); /* Texte marron clair */
+  --muted: oklch(0.25 0.04 48); /* Muted marron foncé */
+  --muted-foreground: oklch(0.65 0.05 52); /* Texte marron moyen */
+  --accent: oklch(0.55 0.07 45); /* Accent marron moyen */
+  --accent-foreground: oklch(0.98 0.01 70); /* Texte très clair */
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.3 0.05 50); /* Bordure marron */
+  --input: oklch(0.25 0.04 48); /* Input marron foncé */
+  --ring: oklch(0.55 0.07 45); /* Ring marron moyen */
+  
+  /* Chart colors version sombre */
+  --chart-1: oklch(0.65 0.06 50); /* Marron doré */
+  --chart-2: oklch(0.7 0.05 55); /* Marron clair */
+  --chart-3: oklch(0.6 0.07 48); /* Marron moyen */
+  --chart-4: oklch(0.55 0.07 45); /* Marron */
+  --chart-5: oklch(0.5 0.08 40); /* Marron foncé */
+  
+  /* Sidebar version sombre */
+  --sidebar: oklch(0.2 0.03 45); /* Sidebar marron foncé */
+  --sidebar-foreground: oklch(0.85 0.03 55); /* Texte marron clair */
+  --sidebar-primary: oklch(0.65 0.06 50); /* Primary marron doré */
+  --sidebar-primary-foreground: oklch(0.98 0.01 70); /* Texte très clair */
+  --sidebar-accent: oklch(0.25 0.04 48); /* Accent marron foncé */
+  --sidebar-accent-foreground: oklch(0.85 0.03 55); /* Texte marron clair */
+  --sidebar-border: oklch(0.3 0.05 50); /* Bordure marron */
+  --sidebar-ring: oklch(0.65 0.06 50); /* Ring marron doré */
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Styles supplémentaires pour assurer la cohérence */
+.header-brown {
+  background-color: oklch(0.45 0.08 40); /* Marron foncé */
+  color: oklch(0.98 0.01 70); /* Texte clair */
+}
+
+.footer-brown {
+  background-color: oklch(0.45 0.08 40); /* Marron foncé */
+  color: oklch(0.98 0.01 70); /* Texte clair */
+}
+
+.button-brown {
+  background-color: oklch(0.45 0.08 40); /* Marron foncé */
+  color: oklch(0.98 0.01 70); /* Texte clair */
+}
+
+.button-brown:hover {
+  background-color: oklch(0.5 0.08 40); /* Marron légèrement plus clair au hover */
+}
+
+.text-brown-light {
+  color: oklch(0.35 0.05 45); /* Marron non foncé pour les textes */
+}

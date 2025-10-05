@@ -1,0 +1,186 @@
+// prisma/schema.prisma
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              Int       @id @default(autoincrement())
+  nom             String
+  email           String    @unique
+  motDePasse      String
+  ville           String?
+  role            UserRole  @default(UTILISATEUR)
+  estVerifie      Boolean   @default(false)
+  estApprouve     Boolean   @default(false)
+  dateInscription DateTime  @default(now())
+  avis            Avis[]
+  signalements    Signalement[]
+  demandesReinitialisation DemandeReinitialisation[]
+  entreprises     Entreprise[]
+  reponsesAvis    ReponseAvis[]
+  interactionsAvis InteractionAvis[]
+  temoignages     Temoignage[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@map("users")
+}
+
+model Entreprise {
+  id            Int      @id @default(autoincrement())
+  nom           String
+  categorie     String
+  description   String?   @db.Text
+  adresse       String?
+  siteWeb       String?
+  telephone     String?
+  ville         String?
+  codePostal    String?
+  email         String?
+  rating        Float?   @default(0)
+  reviewCount   Int?     @default(0)
+  image         String?  @db.LongText // CHANGÉ: de @db.Text à @db.LongText
+  isOpen        Boolean? @default(true)
+  dateAjout     DateTime @default(now())
+  avis          Avis[]
+  utilisateur   User     @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+  utilisateurId Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("entreprises")
+}
+
+model DemandeReinitialisation {
+  id             Int      @id @default(autoincrement())
+  token          String   @unique
+  expiresAt      DateTime
+  utilisateur    User     @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+  utilisateurId  Int      @unique
+  estUtilise     Boolean  @default(false)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@map("demandes_reinitialisation")
+}
+
+enum UserRole {
+  UTILISATEUR
+  ADMIN
+}
+
+model Avis {
+  id              Int        @id @default(autoincrement())
+  note            Int
+  commentaire     String
+  auteur          String
+  datePublication DateTime   @default(now())
+  signale         Boolean    @default(false)
+  approuve        Boolean    @default(false)
+  utilisateur     User       @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+  utilisateurId   Int
+  entreprise      Entreprise @relation(fields: [entrepriseId], references: [id], onDelete: Cascade)
+  entrepriseId    Int
+  signalements    Signalement[]
+  reponses        ReponseAvis[]
+  interactions    InteractionAvis[]
+  createdAt       DateTime   @default(now())
+  updatedAt       DateTime   @updatedAt
+
+  @@map("avis")
+}
+
+model Temoignage {
+  id            Int      @id @default(autoincrement())
+  contenu       String   @db.Text
+  auteur        String
+  entreprise    String?
+  categorie     String?
+  note          Int
+  estApprouve   Boolean  @default(false)
+  estPublic     Boolean  @default(true)
+  utilisateurId Int?
+  utilisateur   User?    @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("temoignages")
+}
+
+model Signalement {
+  id            Int      @id @default(autoincrement())
+  raison        String
+  date          DateTime @default(now())
+  traite        Boolean  @default(false)
+  avisId        Int
+  utilisateurId Int
+  avis          Avis     @relation(fields: [avisId], references: [id], onDelete: Cascade)
+  utilisateur   User     @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+
+  @@map("signalements")
+}
+
+model ReponseAvis {
+  id            Int      @id @default(autoincrement())
+  contenu       String
+  dateCreation  DateTime @default(now())
+  estAdmin      Boolean  @default(false)
+  auteur        String
+  utilisateur   User?    @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+  utilisateurId Int?
+  avis          Avis     @relation(fields: [avisId], references: [id], onDelete: Cascade)
+  avisId        Int
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("reponses_avis")
+}
+
+model InteractionAvis {
+  id            Int      @id @default(autoincrement())
+  type          InteractionType
+  avisId        Int
+  avis          Avis     @relation(fields: [avisId], references: [id], onDelete: Cascade)
+  utilisateurId Int
+  utilisateur   User     @relation(fields: [utilisateurId], references: [id], onDelete: Cascade)
+  dateCreation  DateTime @default(now())
+
+  @@unique([avisId, utilisateurId])
+  @@map("interactions_avis")
+}
+
+enum InteractionType {
+  LIKE
+  DISLIKE
+}
+
+model NewsletterAbonne {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  estActif  Boolean  @default(true)
+  token     String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("newsletter_abonnes")
+}
+
+model Notification {
+  id               Int      @id @default(autoincrement())
+  type             String
+  titre            String
+  contenu          String
+  lien             String?
+  estEnvoyee       Boolean  @default(false)
+  dateEnvoi        DateTime?
+  metadata         String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@map("notifications")
+}
